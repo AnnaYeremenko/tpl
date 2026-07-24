@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blue blog</title>
+    <meta property="og:title" content="Blue blog" />
+    <meta property="og:image" content="https://example.com/images/preview.jpg" /> 
+
+    <meta name="keywords" content="новини, блог, статті, інформація, Україна" />
+
+    <meta property="og:description" content="Актуальні новини, цікаві статті та корисна інформація щодня.">
+    <meta name="description" content="Актуальні новини, цікаві статті та корисна інформація щодня.">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+    <link rel="shortcut icon" href="https://example.com/images/favicon.ico" type="image/x-icon"/>
+
+    <style>
+    :root {
+     --blue: #0028ff;
+     --gray: #bfbfbf;
+   --pink: #f200ff;
+   --green: #00ffe5;
+   --broun: #6b380b;
+   --gray-d:#777272;
+   --text-color: rgb(56, 51, 51);
+   --side-w: 260px;
+
+    }
+    body{
+        background-color: #f2f2f2;
+        color: var(--text-color);
+        direction: ltr;
+        font-family: 'Roboto', sans-serif !important;
+        font-size: 16px;
+        line-height: 1.2;
+        margin: 0;
+        overflow-x: hidden;
+        box-sizing: border-box;
+}
+ a {
+text-decoration: none;
+}           
+ ul {
+padding-left: 0;
+padding-right: 0;
+}
+ li {
+    margin: 0 10px;
+}
+
+.margin-blue{
+    padding: 0;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+.padding-blue{
+    padding: 10px 5px;
+}
+
+
+.sidebar{
+  position: fixed; 
+  inset: 0 auto 0 0;          
+  width: var(--side-w);
+  background: url("gallery/img10.jpg") center/cover no-repeat;
+  color: #fff; 
+  z-index: 100;
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  gap: 33px;
+  top: 0;
+  left: 0;   
+  height: 100vh;
+  padding: 33px 17px;      
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.sidebar::before{                           
+  content:""; 
+  position: absolute; 
+  inset: 0; 
+  background: #0026ff89;
+}
+.sidebar *{
+  position: relative;
+}
+.b-site-title{
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+}
+.b-blog-logo-link{
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  word-break: break-all;
+}
+.b-logo-header{
+  margin: 15px;
+}
+.b-logo-header img{
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.sidebar-nav ul{
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.sidebar-nav a{
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: .3s;
+}
+.sidebar-nav a:hover{
+  text-decoration: underline;
+}
+
+.burger{
+  display: none; 
+  background: none;
+  border:0; 
+  cursor: pointer;
+  z-index: 100;
+  width: 32px;
+  height: 32px;
+  justify-self: flex-end;
+}
+.burger span{
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  margin: 6px 0;
+  transition: .3s;
+}
+
+.burger.active span:nth-child(1){
+  transform: translateY(9px) rotate(45deg);
+}
+.burger.active span:nth-child(2){
+  opacity:0;
+}
+.burger.active span:nth-child(3){
+  transform:translateY(-9px) rotate(-45deg);
+}
+.page-content{
+  margin-left: var(--side-w); 
+
+}
+.article-cards{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+}
+.blue-blog-card{
+  background: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column; 
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  transition:.3s;
+}
+.blog-video{
+  position: relative;
+  width: 100%;
+  padding-top: 100%;         
+  overflow: hidden;
+}
+
+.blog-video video{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      
+  display: block;
+}
+.blue-blog-img.slideshow{
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  overflow: hidden;
+}
+
+.blue-blog-img.slideshow img{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;               
+  animation: slideShow 12s linear infinite;
+}
+
+.blue-blog-img.slideshow img:nth-child(1){
+  animation-delay: 0s;
+}
+.blue-blog-img.slideshow img:nth-child(2){
+  animation-delay: 4s;
+}
+.blue-blog-img.slideshow img:nth-child(3){
+  animation-delay: 8s;
+}
+
+@keyframes slideShow{
+  0%   {opacity:0;}
+  8%   {opacity:1;}
+  33%  {opacity:1;}  
+  41%  {opacity:0;}  
+  100% {opacity:0;}
+}
+
+.blue-blog-img{
+  position: relative;
+  width: 100%;
+  padding-top: 100%;
+  overflow:hidden;
+}
+.blue-blog-img img{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .35s;
+}
+
+.blue-blog-img::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0026ff0a;
+  transition: .35s;
+}
+
+.blog-content{
+  background: #fff; 
+  color: #222; 
+  padding: 17px 17px 27px; 
+  transition: .35s;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.blog-info-list{
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  margin-bottom: 17px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.blog-info{
+  display: flex; 
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+}
+.blog-info svg{
+  width: 14px;
+  fill: currentColor;
+}
+.blue-blog-card:hover .blue-blog-img img{
+  transform: scale(1.05);
+}
+.blue-blog-card:hover .blue-blog-img::after{
+  background: #0026ff45;
+}
+.blue-blog-card:hover .blog-content{
+  background: var(--blue);
+  color: #fff;
+}
+.blue-blog-card:hover .blog-content svg{
+  fill: #fff;
+}
+
+.aboutme-container{
+  display: flex;
+  flex-direction: row;         
+}
+
+.aboutme-avatar{
+  flex: 0 0 40%;
+  position: relative; 
+  overflow: hidden;
+}
+.aboutme-avatar img{
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover;  
+}
+
+.aboutme-side{
+  flex: 1; 
+  display: flex; 
+  flex-direction: column;
+  position: relative;
+}
+
+.about-me-content{
+  position: absolute;
+  top: 25px;
+  padding: 20px 10px;
+  background: #fff;            
+  flex: 0 0 auto;
+}
+
+.aboutme-photo img{
+  width: 100%; 
+  height: auto; 
+  display: block;
+  object-fit: cover;
+}
+
+.about-me-content h4{
+  margin-top: 15px;
+  font-size: 20px;
+}
+.about-me-content h5{
+  margin-top: 15px;
+  font-size: 18px;
+  color: #666;
+}
+
+.hero-container{
+  position: relative;
+  background:#fff;
+  padding: 64px 32px;
+  overflow: hidden;      
+  display: flex;
+  justify-content: center;
+}
+
+.hero-triangle{
+  position: absolute; 
+  top:0; right:0;
+  max-width: 566px;           
+}
+.hero-triangle img{
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hero-content-wrap{
+  max-width: 1165px;
+  z-index: 2;                 
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-title{
+  border: 2px solid var(--blue);
+  background-color: #ffffffd4;
+  padding: 15px 10px;
+  text-align: center;
+  transition: .35s;
+}
+.hero-title h1{
+   margin: 0;
+   color: var(--blue);
+   font-size: 28px;
+   transition: .35s;
+  }
+
+.hero-title:hover{
+  background: var(--blue);
+}
+.hero-title:hover h1{
+  color:#fff;
+}
+
+.hero-content{
+  padding: 27px;
+  border: 2px solid var(--blue);
+  background: #ffffffd4;
+  font-size: 16px;
+}
+
+
+.form-container{
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;         
+  min-height: 420px;             
+}
+
+.form-video-wrap{
+  flex:0 0 50%;
+  position:relative;
+  overflow:hidden;
+}
+
+.form-video-wrap video{
+  position: absolute; 
+  inset: 0;
+  width: 100%; 
+  height: 100%;
+  object-fit: cover;
+}
+
+.form{
+  flex: 1;                      
+  display: flex; 
+  flex-direction: column;
+  justify-content: center;       
+  padding: 40px 32px; 
+  flex-direction: column;   
+  align-items: center;         
+}
+
+.form-container .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.input,
+.textarea {
+  width: 90%;
+  padding: 12px 16px;
+  margin: 10px 0;
+  border-radius: 9px;
+  font-family: inherit;
+  border: none;
+  border-top: 1px solid var(--gray);
+  border-bottom: 1px solid var(--gray);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  opacity: 0.5;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+.privacy-link{
+  color: var(--blue);
+  font-size: 16px;
+}
+.check-box{
+  margin: 15px 0;
+}
+.check-box label{
+  color: var(--gray-d);
+}
+.text-newseller{
+  text-align: center;
+  font-size: 16px;
+  color: var(--gray-d);
+}
+
+
+.phone-button-section {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background: url("gallery/img12.jpg") center/cover no-repeat;
+  position: relative;
+  border-top: 2px solid var(--blue);
+  border-bottom: 2px solid var(--blue);
+  padding: 2rem;
+  gap: 10px;
+}
+
+.phone-button-section::before{
+  content: "";
+  position: absolute; 
+  inset: 0;
+  background: rgba(8,39,109,.55);
+  z-index: 0;
+}
+
+.phone-button-section > *{
+   position: relative; 
+   z-index: 1;
+   }
+
+
+.tags-wrap {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tags-wrap p {
+  background-color: #e0f0ff;
+  color: var(--blue);
+  padding: 10px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.tags-wrap p:hover {
+  background-color: var(--blue);
+  color: white;
+}
+
+.button-link {
+  padding: 0.75rem 2rem;
+  background-color: var(--blue);
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.button-link:hover {
+  background-color: var(--blue);
+}
+
+.privacy-wrap p{
+  word-break: break-all; 
+font-size: 16px;
+}
+.footer-container{
+  position: relative;
+  color: #fff;
+  padding: 20px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: space-around;
+  background:url("gallery/img9.jpg") center/cover no-repeat;
+}
+
+.footer-container::before{     
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0026ff89;
+  z-index: 0;
+}
+.footer-container > *{
+  position: relative;
+  z-index: 1;
+}
+
+.footer-logo-title{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fff;
+  text-decoration: none;
+  margin: 40px 0;
+}
+
+.logo-footer img{
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+.footer-site-title{
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.contact-address{
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 27px 0;
+  font-size: 16px;
+  max-width: 450px;
+}
+
+.contact-address p{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.contact-address svg{
+  width: 18px;
+  height: 18px;
+  fill: #fff;
+  transition: transform .3s;
+  animation: rainbow 6s linear infinite;
+}
+
+.contact-address p:hover svg{
+  animation-play-state: paused;
+  transform: scale(1.2);
+}
+
+.contact-address a{
+  color: #fff;
+  text-decoration: underline;
+  transition: .3s;
+  word-break: break-all;
+}
+.contact-address a:hover{
+  color: #c4e1ff;
+}
+
+@keyframes rainbow{
+  0%   {filter:hue-rotate(0deg)}
+  100% {filter:hue-rotate(360deg)}
+}
+
+.comments-section{
+  padding: 17px;
+  background: #fff;
+  text-align: center;
+}
+
+.comments-title{
+  margin-bottom: 33px;
+  font-size: 28px;
+  color: var(--blue);
+}
+
+.comments-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 27px;
+  max-width: 770px;
+  margin: 0 auto;
+}
+
+.comment-card{
+  position: relative;
+  border: 2px solid var(--blue);
+  border-radius: 35px;
+  padding: 27px 20px 33px;
+  background: #fff;
+  color: var(--blue);
+  transition: .35s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.comment-card::after{
+  content: "";
+  position: absolute;
+  bottom: -14px;          
+  left: 48px;
+  width: 22px; 
+  height: 22px;
+  background: inherit;
+  border: inherit;
+  border-top: none; 
+  border-left: none;
+  transform: rotate(45deg);
+  transition: inherit;
+}
+
+.comment-card p{
+  font-size: 16px;
+  margin: 0;
+}
+.comment-card h4{
+  margin-top: 20px;
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.comment-card:hover{
+  background: var(--blue);
+  color: #fff;
+}
+.comment-card:hover::after{
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.comment-author{
+  margin-top: 20px;
+  display: flex; 
+  align-items: center; 
+  gap: 17px;
+}
+
+.comment-author img{
+  width: 75px; 
+  height: 75px; 
+  object-fit: cover;
+  border-radius: 50%;             
+  border: 2px solid var(--blue);
+  transition: .35s;
+}
+
+.comment-card:hover .comment-author img{
+  border-color: #fff;
+}
+
+
+
+
+@media screen and (min-width: 480px) {
+      .margin-blue {
+        max-width: 480px;
+      }
+    }
+@media screen and (min-width: 768px) {
+      .margin-blue {
+        max-width: 768px;
+      }
+    }
+@media screen and (min-width: 1200px) {
+      .margin-blue {
+        max-width: 1200px;
+      }
+    }
+
+
+
+@media(max-width: 900px){
+  .article-cards{
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-container{
+   flex-direction: column; 
+  }
+}
+
+
+@media (max-width: 768px){
+  .b-logo-header img{
+    width: 25px;
+  }
+  .b-blog-logo-link{
+    flex-direction: row;
+  }
+  .sidebar{
+    width: 100%;
+    height: 95px; 
+    flex-direction: row; 
+    justify-content: space-between;
+    padding: 0 16px; 
+    background-position: center;
+  }
+  .sidebar-nav{
+    position:fixed; 
+    inset: 56px 0 0 0; 
+    background: rgba(8,39,109,.95);
+    transform: translateX(-100%); 
+    transition: .4s; 
+    top: 0;
+    padding: 32px 24px;
+  }
+  .sidebar-nav.open{
+    transform:translateX(0);
+  }
+  .sidebar-nav ul{
+    font-size: 18;
+  }
+  .burger{
+    display: block;
+  }
+  .page-content{ 
+    margin-left: 0; 
+    padding-top: 10px;
+  }
+  .aboutme-container{
+    flex-direction: column;
+  }
+.aboutme-avatar{
+  width: 100%; 
+  height: 300px;             
+}
+.aboutme-side{
+  flex: none;
+}
+.aboutme-photo img{
+  display: none;
+}
+.aboutme-avatar img{
+  height: 300px;
+}
+.about-me-content{
+  padding: 28px 20px;
+  position: static;
+}
+.form-container{
+  flex-direction: column;
+}
+.form-video-wrap{
+  width: 100%; 
+  height: 240px;
+  flex: none;
+}
+.form{
+  padding: 32px 20px;
+}
+.phone-button-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tags-wrap {
+    justify-content: center;
+  }
+
+}
+
+@media(max-width: 650px){
+  .comments-grid{
+    grid-template-columns: 1fr;
+  }
+  .b-site-title {
+    font-size: 16px;
+  }
+}
+
+
+
+@media(max-width: 600px){
+  .article-cards{
+    grid-template-columns: 1fr;
+  }
+  .hero-container{
+     padding: 48px 16px;
+    }
+  .hero-content-wrap{
+    gap: 24px;}
+
+  .hero-title{ 
+    padding: 18px 24px;
+  }
+  .hero-title h1{
+    font-size: 1.6rem;
+  }
+  .hero-content{
+    padding: 18px 24px;
+    font-size: .95rem;
+  }
+  .footer-container{ 
+    padding: 48px 16px;}
+  .footer-site-title{
+    font-size: 1.2rem;
+  }
+  .contact-address{
+    font-size: .9rem;
+  }
+}
+
+
+
+.button-5 {
+  background-color: var(--green);
+  color: var(--pink);
+  border-radius: 6px;
+  font-size: 17px;
+  font-weight: 500;
+  padding: 1em 2em;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  border: 1px solid black;
+  box-shadow: 0 0 0 0 black;
+}
+
+.button-5:hover {
+  transform: translateY(-4px) translateX(-2px);
+  box-shadow: 2px 5px 0 0 black;
+}
+
+.button-5:active {
+  transform: translateY(2px) translateX(1px);
+  box-shadow: 0 0 0 0 black;
+}
+
+</style>
+
+</head>
+<body>
+
+  <header class="sidebar" id="sidebar">
+        <a class="b-blog-logo-link" href="./">
+          <div class="b-logo-header"> 
+            <img src="gallery/logo.png" alt="logo"> 
+          </div>
+          <h2 class="b-site-title">Travel Blog</h2>
+        </a>
+        <button 
+          class="burger" 
+          id="burger" 
+          aria-label="Menu"
+          aria-expanded="false"
+          aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+
+      <nav class="sidebar-nav" id="nav">
+        <ul>
+              <li><a href="./">Home page</a></li>
+              <li><a href="./#popular">Pop articles</a></li>
+              <li><a href="./#about">About me</a></li>
+              <li><a href="./#contacts">Contacts title</a></li>
+              <li><a href="/privacy.html">Privacy</a></li> 
+        </ul>
+      </nav>
+  </header>
+
+<main class="page-content">
+
+<section class="article-container" id="popular">
+  <div class="article-cards">
+    <article class="blue-blog-card"> 
+
+      <div class="blue-blog-img" >
+        <img src="gallery/img1.jpg" alt="img">
+      </div>
+
+      <div class="blog-content">
+        <div class="blog-info-list">
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/>
+          </svg>
+          <p>20.10.25</p>
+        </div>
+
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M64 480H448c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H288c-10.1 0-19.6-4.7-25.6-12.8L243.2 57.6C231.1 41.5 212.1 32 192 32H64C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64z"/>
+          </svg>
+          <p>Category</p>
+        </div>
+        
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M512 240c0 114.9-114.6 208-256 208c-37.1 0-72.3-6.4-104.1-17.9c-11.9 8.7-31.3 20.6-54.3 30.6C73.6 471.1 44.7 480 16 480c-6.5 0-12.3-3.9-14.8-9.9c-2.5-6-1.1-12.8 3.4-17.4c0 0 0 0 0 0s0 0 0 0s0 0 0 0c0 0 0 0 0 0l.3-.3c.3-.3 .7-.7 1.3-1.4c1.1-1.2 2.8-3.1 4.9-5.7c4.1-5 9.6-12.4 15.2-21.6c10-16.6 19.5-38.4 21.4-62.9C17.7 326.8 0 285.1 0 240C0 125.1 114.6 32 256 32s256 93.1 256 208z"/>
+          </svg>
+          <p>72</p>
+          <p>Comments</p>
+        </div>
+      </div>
+      <div class="blog-title">
+        <h3>8 bridges with futuristic designs that have become symbols of modern architecture.</h3>
+      </div>
+      </div>
+
+
+
+    </article>
+    <article class="blue-blog-card"> 
+
+      <div class="blue-blog-img blog-video" >
+        <video src="video/video-1.mp4"
+            autoplay muted loop playsinline preload="none"></video>
+      </div>
+
+      <div class="blog-content">
+        <div class="blog-info-list">
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/>
+          </svg>
+          <p>10.11.2025</p>
+        </div>
+
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M64 480H448c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H288c-10.1 0-19.6-4.7-25.6-12.8L243.2 57.6C231.1 41.5 212.1 32 192 32H64C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64z"/>
+          </svg>
+          <p>Category</p>
+        </div>
+        
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M512 240c0 114.9-114.6 208-256 208c-37.1 0-72.3-6.4-104.1-17.9c-11.9 8.7-31.3 20.6-54.3 30.6C73.6 471.1 44.7 480 16 480c-6.5 0-12.3-3.9-14.8-9.9c-2.5-6-1.1-12.8 3.4-17.4c0 0 0 0 0 0s0 0 0 0s0 0 0 0c0 0 0 0 0 0l.3-.3c.3-.3 .7-.7 1.3-1.4c1.1-1.2 2.8-3.1 4.9-5.7c4.1-5 9.6-12.4 15.2-21.6c10-16.6 19.5-38.4 21.4-62.9C17.7 326.8 0 285.1 0 240C0 125.1 114.6 32 256 32s256 93.1 256 208z"/>
+          </svg>
+          <p>25</p>
+          <p>Comments</p>
+        </div>
+      </div>
+      <div class="blog-title">
+        <h3>What is the difference between dry and semi-dry wine, and what foods pair best with them.</h3>
+      </div>
+      </div>
+
+    </article>
+    <article class="blue-blog-card"> 
+
+      <div class="blue-blog-img" >
+        <img src="gallery/img2.jpg" alt="img"> 
+      </div>
+
+      <div class="blog-content">
+        <div class="blog-info-list">
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/>
+          </svg>
+          <p>01.02.2025</p>
+        </div>
+
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M64 480H448c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H288c-10.1 0-19.6-4.7-25.6-12.8L243.2 57.6C231.1 41.5 212.1 32 192 32H64C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64z"/>
+          </svg>
+          <p>Category</p>
+        </div>
+        
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M512 240c0 114.9-114.6 208-256 208c-37.1 0-72.3-6.4-104.1-17.9c-11.9 8.7-31.3 20.6-54.3 30.6C73.6 471.1 44.7 480 16 480c-6.5 0-12.3-3.9-14.8-9.9c-2.5-6-1.1-12.8 3.4-17.4c0 0 0 0 0 0s0 0 0 0s0 0 0 0c0 0 0 0 0 0l.3-.3c.3-.3 .7-.7 1.3-1.4c1.1-1.2 2.8-3.1 4.9-5.7c4.1-5 9.6-12.4 15.2-21.6c10-16.6 19.5-38.4 21.4-62.9C17.7 326.8 0 285.1 0 240C0 125.1 114.6 32 256 32s256 93.1 256 208z"/>
+          </svg>
+          <p>55</p>
+          <p>Comments</p>
+        </div>
+      </div>
+      <div class="blog-title">
+        <h3>Adding order and neatness: types of bath screens.</h3>
+      </div>
+      </div>
+
+    </article>
+    <article class="blue-blog-card"> 
+
+      <div class="blue-blog-img slideshow">
+        <img src="gallery/img3.jpg" alt="img"> 
+        <img src="gallery/img4.jpg" alt="img"> 
+        <img src="gallery/img5.jpg" alt="img"> 
+      </div>
+
+      <div class="blog-content">
+        <div class="blog-info-list">
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/>
+          </svg>
+          <p>12.08.2025</p>
+        </div>
+
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M64 480H448c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H288c-10.1 0-19.6-4.7-25.6-12.8L243.2 57.6C231.1 41.5 212.1 32 192 32H64C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64z"/>
+          </svg>
+          <p>Category</p>
+        </div>
+        
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M512 240c0 114.9-114.6 208-256 208c-37.1 0-72.3-6.4-104.1-17.9c-11.9 8.7-31.3 20.6-54.3 30.6C73.6 471.1 44.7 480 16 480c-6.5 0-12.3-3.9-14.8-9.9c-2.5-6-1.1-12.8 3.4-17.4c0 0 0 0 0 0s0 0 0 0s0 0 0 0c0 0 0 0 0 0l.3-.3c.3-.3 .7-.7 1.3-1.4c1.1-1.2 2.8-3.1 4.9-5.7c4.1-5 9.6-12.4 15.2-21.6c10-16.6 19.5-38.4 21.4-62.9C17.7 326.8 0 285.1 0 240C0 125.1 114.6 32 256 32s256 93.1 256 208z"/>
+          </svg>
+          <p>34</p>
+          <p>Comments</p>
+        </div>
+      </div>
+      <div class="blog-title">
+        <h3>How ordinary beetroot can help grow a rich tomato harvest.</h3>
+      </div>
+      </div>
+
+    </article>
+    <article class="blue-blog-card"> 
+
+      <div class="blue-blog-img" >
+        <img src="gallery/img6.jpg" alt="img"> 
+      </div>
+
+      <div class="blog-content">
+        <div class="blog-info-list">
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/>
+          </svg>
+          <p>28.05.2025</p>
+        </div>
+
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M64 480H448c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H288c-10.1 0-19.6-4.7-25.6-12.8L243.2 57.6C231.1 41.5 212.1 32 192 32H64C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64z"/>
+          </svg>
+          <p>Category</p>
+        </div>
+        
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M512 240c0 114.9-114.6 208-256 208c-37.1 0-72.3-6.4-104.1-17.9c-11.9 8.7-31.3 20.6-54.3 30.6C73.6 471.1 44.7 480 16 480c-6.5 0-12.3-3.9-14.8-9.9c-2.5-6-1.1-12.8 3.4-17.4c0 0 0 0 0 0s0 0 0 0s0 0 0 0c0 0 0 0 0 0l.3-.3c.3-.3 .7-.7 1.3-1.4c1.1-1.2 2.8-3.1 4.9-5.7c4.1-5 9.6-12.4 15.2-21.6c10-16.6 19.5-38.4 21.4-62.9C17.7 326.8 0 285.1 0 240C0 125.1 114.6 32 256 32s256 93.1 256 208z"/>
+          </svg>
+          <p>23</p>
+          <p>Comments</p>
+        </div>
+      </div>
+      <div class="blog-title">
+        <h3>7 unusual ideas for decorating garden borders using everyday materials.</h3>
+      </div>
+      </div>
+
+    </article>
+    <article class="blue-blog-card"> 
+
+      <div class="blue-blog-img" >
+        <img src="gallery/img7.jpg" alt="img"> 
+      </div>
+
+      <div class="blog-content">
+        <div class="blog-info-list">
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <path d="M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 48 0c26.5 0 48 21.5 48 48l0 48L0 160l0-48C0 85.5 21.5 64 48 64l48 0 0-32c0-17.7 14.3-32 32-32zM0 192l448 0 0 272c0 26.5-21.5 48-48 48L48 512c-26.5 0-48-21.5-48-48L0 192zm64 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm128 0l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM64 400l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16z"/>
+          </svg>
+          <p>12.04.2025</p>
+        </div>
+
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M64 480H448c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H288c-10.1 0-19.6-4.7-25.6-12.8L243.2 57.6C231.1 41.5 212.1 32 192 32H64C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64z"/>
+          </svg>
+          <p>Category</p>
+        </div>
+        
+        <div class="blog-info">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M512 240c0 114.9-114.6 208-256 208c-37.1 0-72.3-6.4-104.1-17.9c-11.9 8.7-31.3 20.6-54.3 30.6C73.6 471.1 44.7 480 16 480c-6.5 0-12.3-3.9-14.8-9.9c-2.5-6-1.1-12.8 3.4-17.4c0 0 0 0 0 0s0 0 0 0s0 0 0 0c0 0 0 0 0 0l.3-.3c.3-.3 .7-.7 1.3-1.4c1.1-1.2 2.8-3.1 4.9-5.7c4.1-5 9.6-12.4 15.2-21.6c10-16.6 19.5-38.4 21.4-62.9C17.7 326.8 0 285.1 0 240C0 125.1 114.6 32 256 32s256 93.1 256 208z"/>
+          </svg>
+          <p>122</p>
+          <p>Comments</p>
+        </div>
+      </div>
+      <div class="blog-title">
+        <h3>6 tricks that visually expand space but don’t always work effectively.</h3>
+      </div>
+      </div>
+
+    </article>
+    </div>
+</section> 
+    <section class="aboutme-container" id="about">
+      <div class="aboutme-avatar">
+        <img src="gallery/avatar.png" alt="avatar"/>
+      </div>
+      <div class="aboutme-side">
+          <div class="about-me-content">
+            <p>Hello, I’m Jarry, someone who loves to learn about the world and discover new experiences.
+              I’m glad to welcome you to this blog.
+              Here, I share my knowledge and personal experiences.
+              I explore different places and cultures through travel.
+              This blog is my way of capturing moments and ideas.
+              I enjoy learning new things and passing them on to others.
+              You’ll find stories, tips, and inspiration here.
+              Let’s explore the world together.</p >
+            <h5>Author</h5>
+            <h4>Jaya Hirts</h4>
+          </div>
+          <div>
+            <div class="aboutme-photo">
+              <img src="gallery/img8.jpg" alt="avatar">
+            </div>
+            
+          </div>
+       </div>
+    </section>
+    <section class="hero-container">
+      <div class="hero-triangle">
+        <img src="gallery/img9.jpg" alt="img">
+      </div>
+
+       <div class="hero-content-wrap">
+          <div class="hero-title">
+            <h1>Discover the World One Journey at a Time</h1>
+          </div>
+          <div class="hero-content">
+            Discover the world one journey at a time is more than just a phrase, it is a way of living.
+Every trip begins with curiosity and a desire to see something new.
+Travel allows you to step outside of your привычного життя and experience different cultures.
+Each destination offers its own unique stories, flavors, and traditions.
+From busy cities to quiet landscapes, every place has something special to share.
+When you travel, you learn to appreciate diversity and new perspectives.
+Even small journeys can bring unforgettable memories and inspiration.
+Meeting new people along the way often becomes the most valuable part of the experience.
+Travel teaches flexibility, patience, and openness to the unknown.
+It encourages you to try things you never imagined before.
+Exploring the world helps you understand both others and yourself better.
+Every journey adds a new chapter to your personal story.
+You don’t need to travel far to discover something meaningful.
+Sometimes the most beautiful places are hidden and unexpected.
+Planning a trip can be as exciting as the journey itself.
+Capturing moments through photos helps preserve your memories.
+Travel can change your mindset and broaden your horizons.
+It reminds you how big and diverse the world truly is.
+Each step you take brings new emotions and discoveries.
+Discover the world one journey at a time and let every experience shape your story.
+          </div>
+
+     </section>
+
+     <section class="phone-button-section">
+      <div class="tags-wrap">
+        <p>#travel</p>
+        <p>#wanderlust</p>
+        <p>#adventure</p>
+        <p>#explore</p>
+        <p>#travelblog</p>
+        <p>#nature</p>
+        <p>#vacation</p>
+        <p>#discover</p>
+      </div>
+      </section>
+
+<section class="form-container">
+      <div class="form-video-wrap">
+        <video src="video/video-2.mp4"          
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="none"></video>
+      </div>
+      <form class="form" action="{thx-page}" method="post">
+              <p class="text-newseller">
+                Subscribe to receive the latest news, offers, and special announcements.
+              </p>
+              <input class="input" type="text" placeholder="Enter your name" required>
+              <input class="input" type="tel" name="phone" placeholder="Enter your phone number" required>
+              <input class="input" name="email" type="email" placeholder="Enter your email address" required>
+
+               <div class="check-box">
+                 <input type="checkbox" id="Check1" required>
+                 <label  for="Check1">I accept
+                    <a class="privacy-link" href="Privacy Policy">Privacy Policy</a> 
+                </label>
+              </div>
+
+            <button class="btn-form button-5">Following</button>
+      </form>
+</section> 
+
+<section class="comments-section">
+  <h3 class="comments-title">Сomments</h3>
+
+  <div class="comments-grid">
+    <article class="comment-card">
+      <p>This website is very helpful! I found exactly what I was looking for</p>
+      <div class="comment-author">
+        <img src="gallery/avatar2.jpg" alt="avatar">
+        <h4>Helen</h4>
+      </div>
+     
+    </article>
+
+    <article class="comment-card">
+      <p>I love the design and the easy navigation. Everything is so clear!</p>
+      <div class="comment-author">
+        <img src="gallery/avatar3.jpg" alt="avatar">
+      <h4>Iryna</h4>
+      </div>
+    </article>
+
+    <article class="comment-card">
+      <p>The articles are well-written and informative. I learned a lot.</p>
+      <div class="comment-author">
+        <img src="gallery/avatar4.jpg" alt="avatar">
+      <h4>Igor</h4>
+      </div>
+    </article>
+
+    <article class="comment-card">
+      <p>Quick and easy to use. I highly recommend this site!"</p>
+      <div class="comment-author">
+        <img src="gallery/avatar5.jpg" alt="avatar">
+      <h4>Oleg</h4>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+<section class="footer-container" id="contacts">
+    <a class="footer-logo-title" href="./">
+        <div class="logo-footer"> 
+            <img src="gallery/logo.png" alt="logo">
+         </div>
+        <h2 class="footer-site-title">Travel Blog</h2>
+    </a>
+
+       <address class="contact-address">
+        <p>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <path d="M0 32C0 14.3 14.3 0 32 0L480 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l0 384c17.7 0 32 14.3 32 32s-14.3 32-32 32l-176 0 0-48c0-26.5-21.5-48-48-48s-48 21.5-48 48l0 48L32 512c-17.7 0-32-14.3-32-32s14.3-32 32-32L32 64C14.3 64 0 49.7 0 32zm96 80l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zM240 96c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zM112 192c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zm112 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0c-8.8 0-16 7.2-16 16zm144-16c-8.8 0-16 7.2-16 16l0 32c0 8.8 7.2 16 16 16l32 0c8.8 0 16-7.2 16-16l0-32c0-8.8-7.2-16-16-16l-32 0zM328 384c13.3 0 24.3-10.9 21-23.8c-10.6-41.5-48.2-72.2-93-72.2s-82.5 30.7-93 72.2c-3.3 12.8 7.8 23.8 21 23.8l144 0z"/></svg>
+            20A Heroes of Ukraine Ave., Mykolaiv, Mykolaiv region, Ukraine, 56500</p>
+          <p>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+              <path d="M256 48C141.1 48 48 141.1 48 256l0 40c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-40C0 114.6 114.6 0 256 0S512 114.6 512 256l0 144.1c0 48.6-39.4 88-88.1 88L313.6 488c-8.3 14.3-23.8 24-41.6 24l-32 0c-26.5 0-48-21.5-48-48s21.5-48 48-48l32 0c17.8 0 33.3 9.7 41.6 24l110.4 .1c22.1 0 40-17.9 40-40L464 256c0-114.9-93.1-208-208-208zM144 208l16 0c17.7 0 32 14.3 32 32l0 112c0 17.7-14.3 32-32 32l-16 0c-35.3 0-64-28.7-64-64l0-48c0-35.3 28.7-64 64-64zm224 0c35.3 0 64 28.7 64 64l0 48c0 35.3-28.7 64-64 64l-16 0c-17.7 0-32-14.3-32-32l0-112c0-17.7 14.3-32 32-32l16 0z"/></svg>
+            <a href="tel:{phone}">+380661231231</a></p>
+          <p>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+              <path d="M362.7 19.3L314.3 67.7 444.3 197.7l48.4-48.4c25-25 25-65.5 0-90.5L453.3 19.3c-25-25-65.5-25-90.5 0zm-71 71L58.6 323.5c-10.4 10.4-18 23.3-22.2 37.4L1 481.2C-1.5 489.7 .8 498.8 7 505s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L421.7 220.3 291.7 90.3z"/></svg>
+            <a href="mailto:{mail}">travel_blog@i.com</a></p>
+      </address>
+
+
+</section>
+
+</main>
+
+<script>
+  const burger = document.getElementById('burger');
+  const nav    = document.getElementById('nav');
+
+  burger.addEventListener('click', () => {
+  burger.classList.toggle('active');
+  nav.classList.toggle('open');
+
+  const isOpen = nav.classList.contains('open');
+  burger.setAttribute('aria-expanded', isOpen);
+});
+  nav.querySelectorAll('a').forEach(link=>{
+    link.addEventListener('click', () => {
+      if (window.innerWidth < 768){
+        burger.classList.remove('active');
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded', false);
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target) && !burger.contains(e.target)) {
+      nav.classList.remove('open');
+      burger.classList.remove('active');
+      burger.setAttribute('aria-expanded', false);
+    }
+  });
+</script>
+</body>
+</html> 
